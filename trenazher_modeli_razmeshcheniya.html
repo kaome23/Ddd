@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модели размещения — интерактивный тренажёр</title>
+<style>
+:root{--blue:#ccecff;--pink:#ffd9e8;--yellow:#fff0b8;--mint:#d9f2df;--ink:#465d52;--muted:#788b80;--white:#fffdfd}
+*{box-sizing:border-box}body{margin:0;font-family: "Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#eef9ff,#fff0f5 48%,#eff9ef);min-height:100vh}
+header{padding:24px 18px 12px;text-align:center}.spark{font-size:23px;letter-spacing:12px;color:#a99bd0}
+h1{font-size:clamp(28px,6vw,44px);margin:10px 0 7px;line-height:1.1}header p{margin:0;color:var(--muted)}
+.wrap{max-width:960px;margin:auto;padding:12px 16px 48px}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 22px}
+nav button,.btn{border:0;border-radius:16px;padding:12px 17px;font-weight:700;color:var(--ink);background:white;box-shadow:0 5px 16px #8376a51a;cursor:pointer;transition:.2s}
+nav button:hover,.btn:hover{transform:translateY(-2px)}nav button.active{background:var(--mint)}
+.panel{background:#ffffffd9;border:1px solid #ffffff;border-radius:26px;padding:clamp(18px,4vw,30px);box-shadow:0 12px 35px #8376a51a;margin-bottom:18px}
+h2{margin:0 0 14px;font-size:25px}h3{margin:18px 0 8px}
+p{line-height:1.65}.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin:18px 0}
+.card{padding:18px;border-radius:21px;min-height:130px}.card:nth-child(4n+1){background:var(--blue)}.card:nth-child(4n+2){background:var(--pink)}.card:nth-child(4n+3){background:var(--yellow)}.card:nth-child(4n){background:var(--mint)}
+.card .emoji{font-size:27px}.card h3{margin:8px 0 5px}.card p{font-size:14px;margin:0}
+.example{background:#f2faf3;border-left:5px solid #b7dfc0;padding:13px 16px;border-radius:12px;margin:13px 0}
+.task{padding:18px;border-radius:20px;background:#f8fcf8;margin:14px 0;border:1px solid #e4f0e5}
+.option{display:block;text-align:left;width:100%;margin:8px 0;padding:12px 14px;border:1px solid #e7e1f3;border-radius:13px;background:white;color:var(--ink);cursor:pointer;font-size:15px}
+.option:hover{background:#edf7ef}.option.chosen{border:2px solid #9dccaa;background:#eff8f0}
+.feedback{font-weight:700;margin-top:10px;min-height:22px}.good{color:#39866d}.bad{color:#bd6682}
+.btn{background:var(--mint);margin-top:10px}.btn.blue{background:var(--blue)}.btn.pink{background:var(--pink)}.btn.yellow{background:var(--yellow)}
+.progress{height:9px;background:#e8f0e8;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#b8e4ff,#f6c9df,#bde6c6);width:0;transition:.3s}
+.hidden{display:none}.pill{display:inline-block;background:#edf7ef;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:white;border-radius:12px;overflow:hidden}td,th{padding:11px;border-bottom:1px solid #eee;text-align:left}th{background:#f1edff}
+@media(max-width:520px){nav button{flex:1 1 40%;font-size:13px}.panel{border-radius:20px}}
+</style>
+</head>
+<body>
+<header>
+<div class="spark">✧ ˚ · . ✧</div>
+<h1>Модели размещения</h1>
+<p>Интерактивный тренажёр по информатике</p>
+</header>
+<div class="wrap">
+<nav>
+<button class="active" onclick="show('home',this)">⌂ Главная</button>
+<button onclick="show('theory',this)">♡ Теория</button>
+<button onclick="show('practice',this)">✿ Практика</button>
+<button onclick="show('test',this)">✧ Тест</button>
+</nav>
+
+<section id="home" class="panel">
+<span class="pill">УЧЕБНЫЙ ТРЕНАЖЁР</span>
+<h2>Привет! Добро пожаловать 🌷</h2>
+<p>Здесь ты разберёшься, что такое модели размещения, научишься сравнивать способы организации объектов и проверишь свои знания.</p>
+<div class="cards">
+<div class="card"><div class="emoji">📖</div><h3>Изучи</h3><p>Короткая теория и понятные примеры.</p></div>
+<div class="card"><div class="emoji">🧩</div><h3>Потренируйся</h3><p>Небольшие задания на понимание темы.</p></div>
+<div class="card"><div class="emoji">📝</div><h3>Проверь себя</h3><p>Тест с автоматической проверкой ответов.</p></div>
+<div class="card"><div class="emoji">🌟</div><h3>Узнай результат</h3><p>Баллы и подсказки после прохождения.</p></div>
+</div>
+<button class="btn" onclick="show('theory',document.querySelectorAll('nav button')[1])">Начать обучение →</button>
+</section>
+
+<section id="theory" class="panel hidden">
+<h2>♡ Теория: модели размещения</h2>
+<p><b>Модель размещения</b> — это упрощённое представление того, как объекты расположены в пространстве или организованы относительно друг друга. В информатике такие модели помогают описывать и анализировать расположение данных, элементов интерфейса, устройств или объектов в компьютерной системе.</p>
+<div class="cards">
+<div class="card"><div class="emoji">▦</div><h3>Табличная модель</h3><p>Объекты располагаются по строкам и столбцам. Удобно сравнивать данные и находить нужные значения.</p></div>
+<div class="card"><div class="emoji">⌘</div><h3>Иерархическая модель</h3><p>Объекты связаны отношениями «родитель — потомок». Например, папки и вложенные папки.</p></div>
+<div class="card"><div class="emoji">◎</div><h3>Сетевая модель</h3><p>Объекты могут иметь множество связей друг с другом. Например, схема компьютерной сети.</p></div>
+<div class="card"><div class="emoji">▤</div><h3>Списочная модель</h3><p>Элементы представлены последовательно, один за другим. Например, список файлов или задач.</p></div>
+</div>
+<h3>Примеры из жизни и информатики</h3>
+<table><tr><th>Ситуация</th><th>Подходящая модель</th></tr>
+<tr><td>Расписание уроков</td><td>Табличная</td></tr>
+<tr><td>Папки на компьютере</td><td>Иерархическая</td></tr>
+<tr><td>Связи между компьютерами</td><td>Сетевая</td></tr>
+<tr><td>Очередь задач</td><td>Списочная / последовательная</td></tr></table>
+<div class="example"><b>Важно запомнить:</b> модель выбирают в зависимости от задачи. Если данные нужно сравнивать по категориям — удобна таблица; если важны уровни вложенности — иерархия; если важны многочисленные связи — сеть.</div>
+</section>
+
+<section id="practice" class="panel hidden">
+<h2>✿ Практика</h2>
+<p>Выбери наиболее подходящую модель для каждой ситуации.</p>
+<div id="practiceTasks"></div>
+<button class="btn blue" onclick="checkPractice()">Проверить ответы</button>
+<div id="practiceResult" class="feedback"></div>
+</section>
+
+<section id="test" class="panel hidden">
+<h2>✧ Итоговый тест</h2>
+<p>Выбери один правильный ответ в каждом вопросе. В конце увидишь свой результат.</p>
+<div class="progress"><span id="bar"></span></div>
+<div id="quiz"></div>
+<button class="btn pink" id="next" onclick="nextQuestion()">Далее →</button>
+<div id="final" class="hidden"></div>
+</section>
+<footer>Создано для обучения · Учись в своём темпе ✨</footer>
+</div>
+<script>
+function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+const practice=[
+{q:"Какую модель лучше использовать для расписания уроков по дням недели?",a:["Сетевую","Табличную","Иерархическую"],c:1},
+{q:"На компьютере есть папка «Учёба», внутри неё папки предметов. Какая это модель?",a:["Иерархическая","Списочная","Табличная"],c:0},
+{q:"Нужно показать, какие компьютеры соединены друг с другом. Какая модель подойдёт?",a:["Табличная","Иерархическая","Сетевая"],c:2},
+{q:"Список дел, расположенных один за другим, — это пример…",a:["Списочной модели","Сетевой модели","Иерархической модели"],c:0}
+];
+function renderPractice(){let root=document.getElementById('practiceTasks');root.innerHTML='';practice.forEach((t,i)=>{let d=document.createElement('div');d.className='task';d.innerHTML=`<b>${i+1}. ${t.q}</b>`+t.a.map((a,j)=>`<label class="option"><input type="radio" name="p${i}" value="${j}"> ${a}</label>`).join('')+`<div id="pf${i}" class="feedback"></div>`;root.appendChild(d)})}
+function checkPractice(){let score=0;practice.forEach((t,i)=>{let v=document.querySelector(`input[name=p${i}]:checked`);let f=document.getElementById('pf'+i);if(v&&+v.value===t.c){score++;f.textContent='Верно! ✨';f.className='feedback good'}else{f.textContent='Пока не совсем. Правильный ответ: '+t.a[t.c];f.className='feedback bad'}});let r=document.getElementById('practiceResult');r.textContent=`Результат: ${score} из ${practice.length}`;r.className='feedback'}
+const questions=[
+{q:"Что такое модель размещения?",a:["Только рисунок на экране","Упрощённое представление расположения или организации объектов","Программа для удаления файлов"],c:1,e:"Модель помогает представить и изучить расположение объектов или связи между ними."},
+{q:"Какая модель использует строки и столбцы?",a:["Табличная","Сетевая","Иерархическая"],c:0,e:"В таблице информация организована по строкам и столбцам."},
+{q:"Как обычно организованы папки и вложенные папки?",a:["Сетевым способом","Иерархически","Случайно"],c:1,e:"Папки образуют уровни вложенности — это иерархия."},
+{q:"В какой модели один объект может быть связан со многими другими?",a:["Списочной","Табличной","Сетевой"],c:2,e:"Сетевая модель отображает множество связей между объектами."},
+{q:"Какую модель удобно использовать для последовательности задач?",a:["Списочную","Иерархическую","Сетевую"],c:0,e:"Список представляет элементы последовательно."},
+{q:"От чего зависит выбор модели?",a:["От цвета оформления","От решаемой задачи и нужных связей","От размера монитора"],c:1,e:"Модель выбирают так, чтобы она лучше отражала нужную информацию."}
+];
+let qi=0,answers=[];
+function drawQuestion(){let q=questions[qi];document.getElementById('bar').style.width=(qi/questions.length*100)+'%';document.getElementById('quiz').innerHTML=`<div class="pill">ВОПРОС ${qi+1} ИЗ ${questions.length}</div><div class="task"><h3>${q.q}</h3>${q.a.map((a,i)=>`<button class="option ${answers[qi]===i?'chosen':''}" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}<div class="muted" id="explain"></div></div>`;document.getElementById('next').textContent=qi===questions.length-1?'Завершить тест':'Далее →'}
+function choose(i){answers[qi]=i;drawQuestion()}
+function nextQuestion(){if(answers[qi]===undefined){alert('Сначала выбери ответ 🌷');return}if(qi<questions.length-1){qi++;drawQuestion()}else finish()}
+function finish(){let score=answers.filter((a,i)=>a===questions[i].c).length;document.getElementById('quiz').classList.add('hidden');document.getElementById('next').classList.add('hidden');document.getElementById('bar').style.width='100%';let f=document.getElementById('final');f.classList.remove('hidden');let msg=score===6?'Прекрасно! Ты отлично разобралась в теме. 🌟':score>=4?'Хороший результат! Повтори вопросы, в которых были ошибки. 🌷':'Не переживай — вернись к теории и попробуй ещё раз. 💗';f.innerHTML=`<div class="task"><h2>Тест завершён!</h2><div style="font-size:40px"> ${score>=5?'🌟':'🌸'} </div><h3>Твой результат: ${score} из ${questions.length}</h3><p>${msg}</p><button class="btn" onclick="restart()">Пройти ещё раз</button></div>`}
+function restart(){qi=0;answers=[];document.getElementById('quiz').classList.remove('hidden');document.getElementById('next').classList.remove('hidden');document.getElementById('final').classList.add('hidden');drawQuestion()}
+renderPractice();drawQuestion();
+</script>
+</body></html>
